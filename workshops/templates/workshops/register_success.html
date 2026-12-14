@@ -1,0 +1,37 @@
+{% extends 'workshops/base.html' %}
+
+{% block title %}Registration Confirmed | Workshop Registration Portal{% endblock %}
+
+{% block content %}
+<div class="confirmation-card">
+    <div class="status-pill status-open">Application Submitted</div>
+    <h1>Registration Received!</h1>
+    <p>Thank you, <strong>{{ registration.full_name }}</strong>. Your application has been recorded.</p>
+
+    <div class="ref-box">
+        <span>Your Registration ID</span>
+        <strong class="ref-code">{{ registration.registration_id }}</strong>
+        <p class="ref-note">Please save this reference code. You will need it to check your registration status later.</p>
+    </div>
+
+    <dl class="detail-list">
+        <div>
+            <dt>Workshop</dt>
+            <dd>{{ registration.workshop.workshop_code }} — {{ registration.workshop.title }}</dd>
+        </div>
+        <div>
+            <dt>Initial Status</dt>
+            <dd><strong>{{ registration.status }}</strong></dd>
+        </div>
+        <div>
+            <dt>Submitted At</dt>
+            <dd>{{ registration.submitted_at }}</dd>
+        </div>
+    </dl>
+
+    <div class="detail-actions">
+        <a href="{% url 'workshops:status_check' %}" class="btn btn-primary">Check Registration Status</a>
+        <a href="{% url 'workshops:catalog' %}" class="btn btn-secondary">Return to Workshops</a>
+    </div>
+</div>
+{% endblock %}

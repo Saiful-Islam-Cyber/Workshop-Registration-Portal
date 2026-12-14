@@ -1,0 +1,77 @@
+{% extends 'workshops/base.html' %}
+
+{% block title %}Workshop Catalog | Workshop Registration Portal{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Available Workshops</h1>
+    <p>Browse upcoming technical workshops, inspect schedules, and register online.</p>
+</section>
+
+<form method="get" action="{% url 'workshops:catalog' %}" class="search-form">
+    <input
+        type="text"
+        name="q"
+        value="{{ query }}"
+        placeholder="Search by workshop title or code (e.g. Python or PY101)..."
+        aria-label="Search workshops"
+    >
+    <button type="submit" class="btn btn-primary">Search</button>
+    {% if query %}
+        <a href="{% url 'workshops:catalog' %}" class="btn btn-secondary">All workshops</a>
+    {% endif %}
+</form>
+
+{% if page_obj.object_list %}
+    <div class="workshop-grid">
+        {% for workshop in page_obj %}
+            <article class="card">
+                <div class="card-top">
+                    <span class="badge-code">{{ workshop.workshop_code }}</span>
+                    {% if workshop.registration_open %}
+                        <span class="status-pill status-open">Registration Open</span>
+                    {% else %}
+                        <span class="status-pill status-closed">Registration Closed</span>
+                    {% endif %}
+                </div>
+                <h2>
+                    <a href="{% url 'workshops:detail' workshop.pk %}">{{ workshop.title }}</a>
+                </h2>
+                <p class="meta">
+                    <strong>Date:</strong> {{ workshop.scheduled_date }} &bull;
+                    <strong>Duration:</strong> {{ workshop.duration }} &bull;
+                    <strong>Venue:</strong> {{ workshop.venue }}
+                </p>
+                <div class="card-actions">
+                    <a href="{% url 'workshops:detail' workshop.pk %}" class="btn btn-outline">View Details</a>
+                    {% if workshop.registration_open %}
+                        <a href="{% url 'workshops:register' %}?workshop={{ workshop.pk }}" class="btn btn-primary">Apply Now</a>
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+
+    <nav class="pagination" aria-label="Workshop pagination">
+        {% if page_obj.has_previous %}
+            <a href="?{% if query %}q={{ query|urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}" class="btn btn-secondary">&laquo; Previous</a>
+        {% endif %}
+
+        <span class="page-info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+            <a href="?{% if query %}q={{ query|urlencode }}&{% endif %}page={{ page_obj.next_page_number }}" class="btn btn-secondary">Next &raquo;</a>
+        {% endif %}
+    </nav>
+{% else %}
+    <div class="empty-state">
+        <h3>No workshops found</h3>
+        {% if query %}
+            <p>No workshops matched your search for "<strong>{{ query }}</strong>".</p>
+            <a href="{% url 'workshops:catalog' %}" class="btn btn-primary">All workshops</a>
+        {% else %}
+            <p>There are currently no workshops scheduled.</p>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

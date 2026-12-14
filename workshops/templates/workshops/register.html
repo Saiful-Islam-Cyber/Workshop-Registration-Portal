@@ -1,0 +1,42 @@
+{% extends 'workshops/base.html' %}
+
+{% block title %}Register for a Workshop | Workshop Registration Portal{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>Workshop Registration</h1>
+    <p>Fill out the form below to apply. No account sign-in is required.</p>
+
+    {% if form.errors %}
+        <div class="alert alert-error">
+            Please correct the errors highlighted below and submit again.
+        </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'workshops:register' %}" novalidate>
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                    {% if field.field.required %}<span class="required">*</span>{% endif %}
+                </label>
+                {{ field }}
+                {% if field.errors %}
+                    <ul class="errorlist">
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit Registration</button>
+            <a href="{% url 'workshops:catalog' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

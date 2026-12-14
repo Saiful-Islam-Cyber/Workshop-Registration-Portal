@@ -1,0 +1,59 @@
+{% extends 'workshops/base.html' %}
+
+{% block title %}Check Registration Status | Workshop Registration Portal{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>Check Registration Status</h1>
+    <p>Enter your 12-character registration reference (for example, <code>REG-A7C9D2F1</code>).</p>
+
+    <form method="post" action="{% url 'workshops:status_check' %}" class="status-form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_registration_id">Registration ID</label>
+            <input
+                type="text"
+                id="id_registration_id"
+                name="registration_id"
+                value="{{ entered_id }}"
+                placeholder="e.g. REG-A7C9D2F1"
+            >
+        </div>
+        <button type="submit" class="btn btn-primary">Check status</button>
+    </form>
+
+    {% if error_message %}
+        <div class="alert alert-error">
+            {{ error_message }}
+        </div>
+    {% endif %}
+
+    {% if registration %}
+        <div class="status-result">
+            <h2>Registration Details</h2>
+            <dl class="detail-list">
+                <div>
+                    <dt>Registration ID</dt>
+                    <dd><strong>{{ registration.registration_id }}</strong></dd>
+                </div>
+                <div>
+                    <dt>Workshop Title</dt>
+                    <dd>{{ registration.workshop.title }} ({{ registration.workshop.workshop_code }})</dd>
+                </div>
+                <div>
+                    <dt>Current Status</dt>
+                    <dd>
+                        <span class="status-pill status-{{ registration.status|lower }}">
+                            {{ registration.status }}
+                        </span>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Submission Date</dt>
+                    <dd>{{ registration.submitted_at }}</dd>
+                </div>
+            </dl>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
