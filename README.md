@@ -1,8 +1,8 @@
-﻿# Workshop Registration Portal
+# Workshop Registration Portal
 
 **Submitted by:** Md. Saiful Islam  
 **Course:** Web Development with Python & Django  
-**GitHub Repository:** https://github.com/Saiful-Islam-Cyber/Workshop-Registration-Portal
+**GitHub Repository:** https://github.com
 
 ## Overview
 
@@ -25,7 +25,7 @@ This is a web application built using Django and SQLite where visitors can brows
 
 ## Project Structure
 
-`	ext
+```text
 Workshop-Registration-Portal/
 ├── config/                                  # Project settings, root URLs, and WSGI config
 ├── workshops/                               # Main application (models, views, forms, admin, URLs)
@@ -38,57 +38,57 @@ Workshop-Registration-Portal/
 ├── manage.py
 ├── requirements.txt
 └── README.md
-`
+```
 
 ## Setup & Installation
 
 1. **Clone the repository** and open a terminal inside the root directory:
-   `ash
-   git clone https://github.com/Saiful-Islam-Cyber/Workshop-Registration-Portal.git
+   ```bash
+   git clone https://github.com
    cd Workshop-Registration-Portal
-   `
+   ```
 
 2. **Create and activate a virtual environment:**
    - **Windows (PowerShell):**
-     `powershell
+     ```powershell
      python -m venv venv
      .\venv\Scripts\Activate.ps1
-     `
+     ```
    - **macOS / Linux:**
-     `ash
+     ```bash
      python3 -m venv venv
      source venv/bin/activate
-     `
+     ```
 
 3. **Install dependencies:**
-   `ash
+   ```bash
    pip install -r requirements.txt
-   `
+   ```
 
 4. **Apply database migrations:**
-   `ash
+   ```bash
    python manage.py migrate
-   `
+   ```
 
 ## Loading Sample Data & Running the Server
 
 1. **Populate demonstration data** (adds 7 workshops—including 4 Python workshops and 1 closed workshop—along with 3 sample registrations):
-   `ash
+   ```bash
    python manage.py seed_data
-   `
+   ```
    *(Sample IDs for testing status lookup: REG-1111AAAA, REG-2222BBBB, REG-3333CCCC)*
 
 2. **Create an admin account** (if needed):
-   `ash
+   ```bash
    python manage.py createsuperuser
-   `
+   ```
 
 3. **Start the development server:**
-   `ash
+   ```bash
    python manage.py runserver
-   `
+   ```
 
-4. Open http://127.0.0.1:8000/ in your browser.
+4. Open http://127.0.0 in your browser.
 
 ## Application Routes
 
